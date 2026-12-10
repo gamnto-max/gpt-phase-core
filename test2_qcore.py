@@ -20,3 +20,12 @@ class Test2QCore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+# Bloque P3
+    def test_all_octants_ulp(self):
+        from approx1_q230 import sincos_q230
+        for octant in range(-8, 8):
+            x = octant * PI_4 + (PI_4 >> 1)
+            gs, gc = sincos_q230(x)
+            rs, rc, _ = eval_phase(x)
+            self.assertLessEqual(abs(gs - rs), 2)
+            self.assertLessEqual(abs(gc - rc), 2)

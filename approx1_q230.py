@@ -43,3 +43,12 @@ def sincos_octant_idx(octant: int, u_raw: int) -> tuple[int, int]:
         (-su, cu),
     )
     return table[octant & 7]
+# Bloque P4
+def sincos_q230(x_raw: int) -> tuple[int, int]:
+    neg = x_raw < 0
+    ax = -x_raw if neg else x_raw
+    octant = (ax // PI_4) & 7
+    r = ax % PI_4
+    u_raw = (PI_4 - r) if (octant & 1) else r
+    s, c = sincos_octant_idx(octant, u_raw)
+    return (-s if neg else s), c
