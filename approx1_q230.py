@@ -29,3 +29,17 @@ def sincos_octant_q230(u_raw: int) -> tuple[int, int]:
     c_poly = D2 + qmul(u2, c_poly)
     c = SCALE + qmul(u2, c_poly)
     return s, c
+# Bloque P3
+def sincos_octant_idx(octant: int, u_raw: int) -> tuple[int, int]:
+    su, cu = sincos_octant_q230(u_raw)
+    table = (
+        (su, cu),
+        (cu, su),
+        (cu, -su),
+        (su, -cu),
+        (-su, -cu),
+        (-cu, -su),
+        (-cu, su),
+        (-su, cu),
+    )
+    return table[octant & 7]
