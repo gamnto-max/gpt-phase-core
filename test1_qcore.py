@@ -1,6 +1,6 @@
 # Bloque P1
 import unittest
-from approx_q230 import PI_4, sincos_octant_q230
+from approx1_q230 import PI_4, sincos_octant_q230
 from qcore import eval_phase, run_gpt
 
 class Test1QCore(unittest.TestCase):
